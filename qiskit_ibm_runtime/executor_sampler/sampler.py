@@ -21,6 +21,7 @@ from qiskit.primitives.base import BaseSamplerV2
 from qiskit.primitives.containers.sampler_pub import SamplerPub
 
 from ..base_primitive import get_mode_service_backend
+from ..client_side_protocols import SamplerProtocol
 from ..executor import Executor
 from ..options_models.sampler import SamplerOptions
 from .finalize_options import finalize_sampler_options
@@ -45,7 +46,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class Sampler(BaseSamplerV2):
+class Sampler(BaseSamplerV2, SamplerProtocol):
     """Client-side Sampler primitive for IBM Quantum Compute (formerly Qiskit Runtime).
 
     This is an implementation of Sampler built on top of the Executor primitive,

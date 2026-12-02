@@ -22,6 +22,7 @@ from qiskit.primitives.containers.estimator_pub import EstimatorPub
 from qiskit_mitigation import PEA, PEC, find_combined_unique_layers
 
 from ..base_primitive import get_mode_service_backend
+from ..client_side_protocols import EstimatorProtocol
 from ..executor import Executor
 from ..options_models.estimator import EstimatorOptions
 from .finalize_options import finalize_estimator_options
@@ -45,7 +46,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class Estimator(BaseEstimatorV2):
+class Estimator(BaseEstimatorV2, EstimatorProtocol):
     """Client-side Estimator primitive for IBM Quantum Compute (formerly Qiskit Runtime).
 
     This is an implementation of Estimator built on top of the Executor primitive,

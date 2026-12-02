@@ -18,6 +18,7 @@ import logging
 from typing import TYPE_CHECKING, Any
 
 from ..base_primitive import get_mode_service_backend
+from ..client_side_protocols import NoiseLearnerProtocol
 from ..executor import Executor
 from ..options_models.noise_learner_v3 import NoiseLearnerV3Options
 from .prepare import prepare
@@ -38,7 +39,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class NoiseLearnerV3:
+class NoiseLearnerV3(NoiseLearnerProtocol):
     """Class for executing noise learning experiments.
 
     The noise learner allows characterizing the noise processes affecting target instructions, based
