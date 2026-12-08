@@ -117,6 +117,7 @@ def run_quantum_program(
     noise_dict = {}
     noise_pos = {}
     if layer_noise_model := options.layer_noise_model:
+        aer_sampler._backend.set_options(noise_model=None)
         for instr, pauli_map in layer_noise_model:
             if annotation := get_annotation(instr.operation, Tag):
                 noise_dict[annotation.ref] = pauli_map
